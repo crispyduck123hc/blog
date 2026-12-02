@@ -9,5 +9,5 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 <!-- END:nextjs-agent-rules -->
 
 <!-- BEGIN: Developer set rules-->
-Write your response to the prompt in response.md. write over existing content. 
+Write your response to the prompt in response.md. write over existing content. Give quick acknowledgement "written to response.md" in terminal; do not respond more than that.
 <!-- END: Developer set rules-->
