@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
+import { VisitTracker } from "@/components/VisitTracker";
 import { getPostBySlug } from "@/lib/posts";
 import { formatDate } from "@/lib/utils";
 
@@ -26,6 +27,7 @@ async function PostContent({ params }: { params: Promise<{ slug: string }> }) {
       <h1 className="text-3xl font-semibold">{post.title}</h1>
       <time className="mt-2 block text-sm text-zinc-500">{formatDate(post.publishedAt)}</time>
       <article className="mt-8">{post.content}</article>
+      <VisitTracker path={`/blog/${post.slug}`} />
     </>
   );
 }
