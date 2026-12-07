@@ -1,69 +1,97 @@
-import Image from "next/image";
-
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
+    <div className="min-h-screen bg-black font-sans text-white">
+      {/* Header */}
+      <header className="flex items-center justify-between px-8 py-6">
+        <span className="text-lg font-semibold tracking-tight">{"{ Your Name }"}</span>
+        <nav className="flex gap-6 text-sm text-zinc-300">
+          <a href="#about" className="transition-colors hover:text-white">
+            About
           </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
+          <a href="#posts" className="transition-colors hover:text-white">
+            Posts
           </a>
+          <a href="#contact" className="transition-colors hover:text-white">
+            Contact
+          </a>
+        </nav>
+      </header>
+
+      {/* Hero */}
+      <section className="flex min-h-[70vh] flex-col items-start justify-center px-8">
+        <p className="text-sm uppercase tracking-[0.3em] text-zinc-400">
+          Placeholder · Blog · Notes
+        </p>
+        <h1 className="mt-6 max-w-3xl text-5xl font-semibold leading-tight tracking-tight sm:text-6xl">
+          Replace this with your headline — a short line that says what this blog is about.
+        </h1>
+        <p className="mt-6 max-w-xl text-lg leading-relaxed text-zinc-400">
+          This is placeholder body text. Two or three sentences introducing yourself, what you
+          write about, and why someone should keep scrolling.
+        </p>
+        <a
+          href="#posts"
+          className="mt-10 rounded-full border border-white/20 px-6 py-3 text-sm font-medium transition-colors hover:bg-white hover:text-black"
+        >
+          Read the latest ↓
+        </a>
+      </section>
+
+      {/* About */}
+      <section id="about" className="border-t border-white/10 px-8 py-24">
+        <h2 className="text-sm uppercase tracking-[0.3em] text-zinc-400">About</h2>
+        <p className="mt-6 max-w-2xl text-xl leading-relaxed text-zinc-200">
+          Placeholder paragraph about who you are and what you do. This section scrolls into
+          view naturally — everything on this page is stacked vertically for simple top-to-bottom
+          reading.
+        </p>
+        <p className="mt-4 max-w-2xl leading-relaxed text-zinc-400">
+          A second placeholder paragraph if you want one — interests, background, what readers
+          can expect from the blog.
+        </p>
+      </section>
+
+      {/* Posts */}
+      <section id="posts" className="border-t border-white/10 px-8 py-24">
+        <h2 className="text-sm uppercase tracking-[0.3em] text-zinc-400">Latest Posts</h2>
+        <div className="mt-8 flex max-w-2xl flex-col divide-y divide-white/10">
+          {[
+            { title: "Placeholder post title one", meta: "Date · 5 min read" },
+            { title: "Placeholder post title two", meta: "Date · 3 min read" },
+            { title: "Placeholder post title three", meta: "Date · 7 min read" },
+          ].map((p) => (
+            <a
+              key={p.title}
+              href="/blog"
+              className="group flex items-baseline justify-between gap-6 py-5"
+            >
+              <span className="text-lg font-medium transition-colors group-hover:text-zinc-300">
+                {p.title}
+              </span>
+              <span className="shrink-0 text-sm text-zinc-500">{p.meta}</span>
+            </a>
+          ))}
         </div>
-      </main>
+        <a href="/blog" className="mt-8 inline-block text-sm text-zinc-400 hover:text-white">
+          All posts →
+        </a>
+      </section>
+
+      {/* Contact */}
+      <section id="contact" className="border-t border-white/10 px-8 py-24">
+        <h2 className="text-sm uppercase tracking-[0.3em] text-zinc-400">Contact</h2>
+        <p className="mt-6 max-w-2xl text-xl leading-relaxed text-zinc-200">
+          Placeholder line about getting in touch — email, socials, or whatever you prefer.
+        </p>
+        <a href="mailto:placeholder@example.com" className="mt-6 inline-block text-zinc-400 hover:text-white">
+          placeholder@example.com
+        </a>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t border-white/10 px-8 py-10 text-sm text-zinc-500">
+        © {"{ Your Name }"} — placeholder footer
+      </footer>
     </div>
   );
 }
