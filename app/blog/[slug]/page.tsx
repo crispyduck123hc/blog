@@ -25,7 +25,7 @@ async function PostContent({ params }: { params: Promise<{ slug: string }> }) {
   return (
     <>
       <h1 className="text-3xl font-semibold">{post.title}</h1>
-      <time className="mt-2 block text-sm text-zinc-500">{formatDate(post.publishedAt)}</time>
+      <time className="mt-2 block text-sm text-subtle">{formatDate(post.publishedAt)}</time>
       <article className="mt-8">{post.content}</article>
       <VisitTracker path={`/blog/${post.slug}`} />
     </>

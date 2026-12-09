@@ -1,6 +1,6 @@
 import "server-only";
 
-import { countDistinct, desc, eq, gte, sql } from "drizzle-orm";
+import { countDistinct, desc, gte, sql } from "drizzle-orm";
 
 import { db } from "./client";
 import { visits } from "@/db/schema";

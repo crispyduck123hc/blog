@@ -1,26 +1,37 @@
 @import "tailwindcss";
 
+/*
+ * Site theme — single source of truth for colors.
+ * Change a value here and every page/component follows.
+ * The site is dark-by-design (black bg / white text), so there is no
+ * prefers-color-scheme flip.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #000000;
+  --foreground: #ffffff;
+  /* muted = secondary body text */
+  --muted: #a1a1aa;
+  /* subtle = tertiary/meta text (dates, footer) */
+  --subtle: #71717a;
+  /* line = hairline separators & borders */
+  --line: rgba(255, 255, 255, 0.1);
+  /* faint = very quiet text (hover states, kickers) */
+  --faint: #d4d4d8;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-line: var(--line);
+  --color-faint: var(--faint);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
 }
