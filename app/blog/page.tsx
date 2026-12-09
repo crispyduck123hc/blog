@@ -15,7 +15,7 @@ export default async function BlogPage() {
       <h1 className="text-3xl font-semibold">Blog</h1>
       <div className="mt-8 flex flex-col gap-4">
         {posts.length === 0 ? (
-          <p className="text-zinc-500">No posts yet.</p>
+          <p className="text-subtle">No posts yet.</p>
         ) : (
           posts.map((post) => <PostCard key={post.slug} post={post} />)
         )}
