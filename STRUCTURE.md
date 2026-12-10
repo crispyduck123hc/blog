@@ -19,8 +19,13 @@ blog/
 ├── components/                   ← shared UI, reusable across any route
 │   └── PostCard.tsx              ← one card linking to /blog/<slug>
 │
+├── content/
+│   └── posts/                    ← ✍️ CREATE POSTS HERE (markdown + frontmatter)
+│       ├── hello-world.md        ← published post → /blog/hello-world
+│       └── draft-example.md      ← draft: true → hidden in production
+│
 ├── lib/                          ← multipurpose logic (framework-agnostic)
-│   ├── posts.ts                  ← domain logic: getPosts(), getPostBySlug()
+│   ├── posts.ts                  ← reads content/posts/ (gray-matter + marked)
 │   ├── utils.ts                  ← pure helpers, safe on server AND client
 │   └── db/                       ← database layer, 'server-only'
 │       ├── client.ts             ← db connection singleton (Prisma/Drizzle later)
@@ -34,6 +39,23 @@ blog/
 ├── STRUCTURE.md                  ← this file
 └── package.json                  ← scripts + dependencies
 ```
+
+## How to write a post
+
+1. Create `content/posts/<your-slug>.md` — the filename becomes the URL (`/blog/<your-slug>`)
+2. Start the file with frontmatter:
+
+   ```markdown
+   ---
+   title: "My post title"
+   excerpt: "One-line summary for cards and SEO."
+   date: 2026-12-07
+   draft: false
+   ---
+   ```
+
+3. Write the body in regular markdown (headings, lists, code, links, blockquotes — styled by `.post-body` rules in `globals.css`)
+4. `draft: true` shows the post in `pnpm dev` but excludes it from production; flip to `false` and push to publish
 
 ## Layer flow (why the arrows only go one way)
 
