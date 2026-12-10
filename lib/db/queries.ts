@@ -1,47 +1,19 @@
 import "server-only";
 
-import { countDistinct, desc, gte, sql } from "drizzle-orm";
+import { countDistinct, desc, gte } from "drizzle-orm";
 
 import { db } from "./client";
 import { visits } from "@/db/schema";
-import type { Post } from "../posts";
 
 /**
  * Database access layer — SERVER ONLY.
- * All raw queries live here; domain logic (lib/posts.ts) and route
- * handlers call these instead of touching the DB directly.
+ * All raw queries live here; route handlers and server components call
+ * these instead of touching the DB directly.
  *
- * Two kinds of functions live here:
- * - Post functions are content reads, cached with "use cache" so pages
- *   can prerender.
- * - Visit functions are WRITE paths — they must NEVER be cached
- *   ("use cache" runs once per build, which would count one visit ever).
- *
- * TODO: swap the post stubs below for real queries once posts live in
- * the DB (or keep reading markdown — see lib/posts.ts).
+ * Important: visit functions are WRITE paths — they must NEVER be cached
+ * ("use cache" runs once per build, which would count one visit ever).
+ * Content reads live in lib/posts.ts (markdown files, cached there).
  */
-
-const STUB_POSTS: Post[] = [
-  {
-    slug: "hello-world",
-    title: "Hello, world",
-    excerpt: "The first post on this blog.",
-    content: "This is a placeholder post rendered from lib/posts.ts.",
-    publishedAt: "2025-12-02",
-  },
-];
-
-// ---------- Posts (reads, cached) ----------
-
-export async function getPublishedPosts(): Promise<Post[]> {
-  "use cache";
-  return STUB_POSTS;
-}
-
-export async function getPostBySlug(slug: string): Promise<Post | null> {
-  "use cache";
-  return STUB_POSTS.find((p) => p.slug === slug) ?? null;
-}
 
 // ---------- Visits (writes + stats, never cached) ----------
 
@@ -84,7 +56,7 @@ export async function getVisitStats(days = 30): Promise<VisitStats> {
     .limit(10);
 
   const [total] = await db
-    .select({ unique: sql<number>`count(distinct ${visits.visitorId})` })
+    .select({ unique: countDistinct(visits.visitorId) })
     .from(visits);
 
   return {
