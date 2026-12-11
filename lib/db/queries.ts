@@ -38,7 +38,14 @@ export type VisitStats = {
   topPosts: { path: string; unique: number }[];
 };
 
+/**
+ * Aggregated read — cached (default profile, ~15m revalidate) so the
+ * admin page can prerender. Stats freshness is therefore up to the
+ * cache window behind; visits themselves are recorded uncached and
+ * immediately.
+ */
 export async function getVisitStats(days = 30): Promise<VisitStats> {
+  "use cache";
   const since = new Date(Date.now() - days * 86_400_000).toISOString().slice(0, 10);
 
   const perDay = await db
@@ -61,7 +68,7 @@ export async function getVisitStats(days = 30): Promise<VisitStats> {
 
   return {
     uniqueTotal: Number(total?.unique ?? 0),
-    perDay,
-    topPosts,
+    perDay: perDay.map((d) => ({ ...d, unique: Number(d.unique) })),
+    topPosts: topPosts.map((p) => ({ ...p, unique: Number(p.unique) })),
   };
 }
