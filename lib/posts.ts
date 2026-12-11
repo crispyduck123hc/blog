@@ -37,6 +37,24 @@ type PostMeta = {
   draft: boolean;
 };
 
+/**
+ * gray-matter (via YAML) parses unquoted dates like `date: 2026-12-10`
+ * into JS `Date` objects, not strings — so both forms must be handled.
+ * Missing/invalid dates fall back to the epoch rather than crashing.
+ */
+function normalizeDate(value: unknown): string {
+  if (value instanceof Date && !Number.isNaN(value.getTime())) {
+    return value.toISOString().slice(0, 10);
+  }
+  if (typeof value === "string") {
+    const parsed = new Date(value);
+    if (!Number.isNaN(parsed.getTime())) {
+      return parsed.toISOString().slice(0, 10);
+    }
+  }
+  return "1970-01-01";
+}
+
 function readAllPosts(): PostMeta[] {
   const files = readdirSync(POSTS_DIR).filter((f) => f.endsWith(".md"));
   return files.map((file) => {
@@ -50,14 +68,14 @@ function readAllPosts(): PostMeta[] {
         typeof data.excerpt === "string"
           ? data.excerpt
           : content.trim().split("\n")[0]?.replace(/[#*`>\-]/g, "").slice(0, 160) || "",
-      publishedAt: typeof data.date === "string" ? data.date : "1970-01-01",
+      publishedAt: normalizeDate(data.date),
       draft: data.draft === true,
     };
   });
 }
 
 function readPostHtml(slug: string): string {
-  const raw = readFileSync(join(POSTS_DIR, `${slug}.md`), "utf8");
+  const raw = readFileSync(join(POSTS_DIR, `${slug}.md`), "utf8"); // slug validated by caller
   const { content } = matter(raw);
   return marked.parse(content, { async: false });
 }
@@ -77,6 +95,11 @@ export async function getPosts(): Promise<Post[]> {
 
 export async function getPostBySlug(slug: string): Promise<Post | null> {
   "use cache";
+  // Guard against path traversal and malformed slugs: filenames are
+  // kebab-case slugs, so anything else is by definition not a post.
+  if (!/^[a-z0-9]([a-z0-9-]*[a-z0-9])?$/.test(slug)) {
+    return null;
+  }
   const meta = readAllPosts().find((p) => p.slug === slug);
   if (!meta || (isDraftFilterActive() && meta.draft)) {
     return null;
